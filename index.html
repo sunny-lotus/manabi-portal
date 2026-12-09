@@ -139,6 +139,29 @@ main{max-width:1100px;margin:0 auto;padding:24px}
 /* Canva版が あるときは、さわれる ボタンの 見た目（すみ色の 線・白）。点線と 灰色は「じゅんびちゅう」だけ */
 .info a.canva{padding:16px 24px;border:2px solid var(--ink);background:var(--white);color:var(--ink);text-decoration:none}
 
+/* 閉園（夕方5時〜あさ6時）。右はしの風船を すばやく5回で 管理者モード */
+/* 夕方（4時半〜5時）はオレンジの空、閉園中は夜の空 */
+body.evening{background:linear-gradient(#f4b47c 0, #f9dcbc 200px, var(--paper) 420px) no-repeat, var(--paper)}
+body.evening.boardpage{background:linear-gradient(#f4b47c 0, var(--zs) 320px) no-repeat, var(--zs)}
+body.closed{background:
+  radial-gradient(circle at 12% 30%, #fff8 0 1.5px, transparent 2.5px),radial-gradient(circle at 28% 12%, #fff9 0 1px, transparent 2px),
+  radial-gradient(circle at 44% 40%, #fff7 0 1.5px, transparent 2.5px),radial-gradient(circle at 63% 18%, #fff9 0 1px, transparent 2px),
+  radial-gradient(circle at 78% 34%, #fff8 0 1.5px, transparent 2.5px),radial-gradient(circle at 90% 14%, #fff9 0 1px, transparent 2px),
+  radial-gradient(circle at 6% 60%, #fff7 0 1px, transparent 2px),radial-gradient(circle at 95% 62%, #fff7 0 1.5px, transparent 2.5px),
+  linear-gradient(#1c2542 0, #2e3c63 70%, #3d4c74 100%) fixed;background-size:100% 100%;background-attachment:fixed}
+body.closed .flags svg path:first-child{stroke:#d9cdbb}
+body.closed .balloons .b::after{background:#d9cdbb}
+body.closed .sound-status,body.closed .audio-credits{color:#cfd6ea}
+.balloons .bw:last-child .b{touch-action:manipulation;cursor:default;user-select:none;-webkit-user-select:none}
+.closed-sign{max-width:640px;margin:40px auto 0;padding:24px 40px;text-align:center;background:var(--white);border:2px solid var(--ink);border-radius:var(--r)}
+.closed-sign h2{font-size:28px;margin:0 0 8px;line-height:1.4}
+.closed-sign p{font-size:20px;margin:0;line-height:1.8}
+.closed-sign .hours span{display:inline-block;white-space:nowrap}
+.closed-sign .hours{display:inline-block;margin-top:16px;border:2px solid var(--ink);border-radius:999px;padding:0 16px;font-size:16px;font-weight:700}
+.admin-badge{position:fixed;left:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;background:var(--ink);color:var(--paper);border-radius:var(--r);font-size:13px;font-weight:700}
+.admin-badge button{font:700 13px/1.5 "BIZ UDPGothic",sans-serif;border:2px solid var(--paper);border-radius:8px;background:transparent;color:var(--paper);padding:4px 8px;cursor:pointer}
+@media (max-width:820px){.closed-sign{margin:24px 16px 0;padding:24px 16px}.closed-sign h2{font-size:20px}.closed-sign p{font-size:16px}}
+
 @media (prefers-reduced-motion:reduce){
   .ap,.flags,.balloons .bw,.rail.ap,.viewer .main.swap{animation:none}
   .flags svg,.gate .lion img,.balloons .b,.engine .smoke{animation:none}
@@ -421,6 +444,57 @@ function setupPlazaTrain() {
   stopPlazaTrain = () => { cancelAnimationFrame(frame); window.removeEventListener('resize', measure); };
 }
 
+/* ---------- 閉園（夕方5時〜あさ6時） ---------- */
+const OPEN_HOUR = 6, CLOSE_HOUR = 17; // あさ6時に 開園、夕方5時に 閉園（たんまつの 時計で きめる）
+const ADMIN_KEY = "manabi-portal-admin"; // 管理者モードは、そのタブを 閉じるまで つづく
+const isClosedTime = (d = new Date()) => d.getHours() < OPEN_HOUR || d.getHours() >= CLOSE_HOUR;
+const isAdmin = () => { try { return sessionStorage.getItem(ADMIN_KEY) === "1"; } catch (_) { return false; } };
+const setAdmin = (on) => { try { on ? sessionStorage.setItem(ADMIN_KEY, "1") : sessionStorage.removeItem(ADMIN_KEY); } catch (_) {} };
+const isLocked = () => isClosedTime() && !isAdmin();
+const EVENING_MIN = 16 * 60 + 30; // 4時半から 夕方の 空
+const isEvening = (d = new Date()) => !isClosedTime(d) && d.getHours() * 60 + d.getMinutes() >= EVENING_MIN;
+function paintSky() {
+  document.body.classList.toggle("closed", isLocked());
+  document.body.classList.toggle("evening", !isLocked() && isEvening());
+}
+function vClosed() {
+  const title = [..."まなびひろば"].map((ch, i) =>
+    `<span class="bw" style="--d:${(0.3 + i * 0.09).toFixed(2)}"><span class="b" aria-hidden="true" style="--i:${i};--bc:${BALLOON[i % BALLOON.length]}">${ch}</span></span>`).join("");
+  return `<header class="gate">
+      <span class="lion ${ap(0.85)}"><img src="common/img/hana-night.png" alt="" draggable="false"></span>
+      <h1 class="balloons k" aria-label="まなびひろば">${title}</h1>
+      <span class="lion r ${ap(0.95)}">${Lions.svg("niji", "normal")}</span>
+    </header>
+    <section class="closed-sign ${ap(1.05)}" role="status">
+      <h2 class="k">きょうの まなびひろばは おしまい</h2>
+      <p class="k">また あしたの あさ あおうね。</p>
+      <span class="hours"><span>あいている 時間：</span><span>あさ 6時 〜 夕方 5時</span></span>
+    </section>`;
+}
+// 右はしの風船「ば」を 3びょういないに 5回 おすと、管理者モード
+let adminTaps = [];
+document.addEventListener("pointerdown", (e) => {
+  if (!isClosedTime() || isAdmin()) return;
+  if (!e.target.closest(".balloons .bw:last-child")) { adminTaps = []; return; }
+  const now = Date.now();
+  adminTaps = adminTaps.filter((t) => now - t < 3000).concat(now);
+  if (adminTaps.length >= 5) { adminTaps = []; setAdmin(true); render(); }
+});
+function paintAdminBadge() {
+  let b = $("admin-badge");
+  const show = isAdmin() && isClosedTime();
+  if (!show) { if (b) b.remove(); return; }
+  if (!b) {
+    b = document.createElement("div"); b.id = "admin-badge"; b.className = "admin-badge";
+    b.innerHTML = `管理者モード（閉園中） <button type="button">おわる</button>`;
+    b.querySelector("button").addEventListener("click", () => { setAdmin(false); location.hash = ""; render(); });
+    document.body.appendChild(b);
+  }
+}
+// ひらいたままでも、5時に なったら 閉園の 画面に かわる（あさ6時に 開園の 画面に もどる）
+let lockedNow = null;
+setInterval(() => { if (isLocked() !== lockedNow) render(); else { paintAdminBadge(); paintSky(); } }, 20000);
+
 /* ---------- 表示 ---------- */
 let first = true;
 function render() {
@@ -428,6 +502,18 @@ function render() {
   const h = location.hash.slice(1);
   const a = h.startsWith("app/") ? APPS.find((x) => x.id === h.slice(4)) : null;
   const z = a ? null : zoneOf(h);
+  lockedNow = isLocked();
+  paintSky();
+  paintAdminBadge();
+  if (lockedNow) {
+    curApp = null;
+    document.documentElement.style.setProperty("--s", first ? "1" : ".45");
+    document.body.classList.remove("boardpage");
+    $("app").innerHTML = vClosed();
+    first = false;
+    window.scrollTo(0, 0);
+    return;
+  }
   curApp = a; if (a) cur = 0;
   // 1回目は ゆっくり 出てくる。2回目からは はやく
   document.documentElement.style.setProperty("--s", first ? "1" : ".45");
