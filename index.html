@@ -156,6 +156,8 @@ body.closed .sound-status,body.closed .audio-credits{color:#cfd6ea}
 .closed-sign{max-width:640px;margin:40px auto 0;padding:24px 40px;text-align:center;background:var(--white);border:2px solid var(--ink);border-radius:var(--r)}
 .closed-sign h2{font-size:28px;margin:0 0 8px;line-height:1.4}
 .closed-sign p{font-size:20px;margin:0;line-height:1.8}
+.open-hours{text-align:center;margin:8px 0 0;font-size:13px;font-weight:700;color:var(--mute)}
+.open-hours span{display:inline-block;white-space:nowrap}
 .closed-sign .hours span{display:inline-block;white-space:nowrap}
 .closed-sign .hours{display:inline-block;margin-top:16px;border:2px solid var(--ink);border-radius:999px;padding:0 16px;font-size:16px;font-weight:700}
 .admin-badge{position:fixed;left:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;background:var(--ink);color:var(--paper);border-radius:var(--r);font-size:13px;font-weight:700}
@@ -287,6 +289,7 @@ function vTop() {
       <span class="lion r ${ap(0.95)}">${Lions.svg("niji", "normal")}</span>
     </header>
     <p class="welcome ${ap(1.05)}"><span class="bubble k">ようこそ！ どの エリアで あそぶ？</span></p>
+    <p class="open-hours ${ap(1.1)}"><span>あいている 時間：</span><span>あさ 6時 〜 夕方 5時</span></p>
     <main>
       <div class="tents">${ZONES.map((z, i) => {
         const n = APPS.filter((a) => a.zone === z.key).length;
