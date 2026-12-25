@@ -53,6 +53,12 @@ a{color:inherit;text-decoration:none}
 .balloons .b::before{content:"";position:absolute;left:14px;top:12px;width:12px;height:18px;border-radius:50%;background:rgba(255,255,255,.55);transform:rotate(25deg)}
 .balloons .b::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:28px;background:var(--ink);transform-origin:top;transform:rotate(calc(var(--i) * 3deg - 9deg))}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+/* NEW の 札と おしらせ（2026-12-25 先生「全部おすすめ」） */
+.tent,.app{position:relative}
+.new{position:absolute;top:8px;right:8px;z-index:2;font-family:"BIZ UDPGothic",sans-serif;font-size:13px;font-weight:700;line-height:1;padding:4px 8px;border:2px solid var(--ink);border-radius:14px;background:#e0533d;color:#fff;letter-spacing:.05em}
+.notice{text-align:center;margin:8px 0 0}
+.notice a{display:inline-block;font-size:16px;color:var(--ink);text-decoration:none;padding:4px 16px;border:2px solid var(--ink);border-radius:14px;background:var(--white)}
+.notice a b{font-family:"BIZ UDPGothic",sans-serif;font-size:13px;color:#e0533d;margin-right:8px}
 .welcome{text-align:center;margin:32px 0 0}
 .bubble{display:inline-block;background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:8px 24px;font-size:20px}
 
@@ -234,6 +240,18 @@ body.closed .sound-status,body.closed .audio-credits{color:#cfd6ea}
 
 <script src="https://sunny-lotus.github.io/manabi-portal/common/lions.js"></script>
 <script>
+/* NEW：足して 2週間、まだ その 端末で 案内板を ひらいて いない もの */
+const NEW_DAYS = 14;
+const seenNew = (() => { try { return JSON.parse(localStorage.getItem("manabi-seen")) || {}; } catch (_) { return {}; } })();
+const isFresh = (a) => a.added && (Date.now() - new Date(a.added + "T00:00:00+09:00")) < NEW_DAYS * 864e5;
+const isNew = (a) => isFresh(a) && !seenNew[a.id];
+function markSeen(a) { if (!isFresh(a) || seenNew[a.id]) return; seenNew[a.id] = 1; try { localStorage.setItem("manabi-seen", JSON.stringify(seenNew)); } catch (_) {} }
+const NEW_BADGE = '<span class="new">NEW</span>';
+function noticeHTML() {
+  const a = APPS.filter(isFresh).sort((x, y) => (y.added > x.added ? 1 : -1))[0];
+  if (!a) return "";
+  return `<p class="notice"><a class="lift" href="#app/${a.id}"><b>おしらせ</b>${zoneOf(a.zone).name}に ${esc(a.name)} が できたよ</a></p>`;
+}
 const ZONES = [
   { key: "sansu", name: "さんすう", sub: "SANSU", color: "var(--c4)", soft: "#dceefb", text: "数や 図形の なぞを とこう" },
   { key: "kokugo", name: "こくご", sub: "KOKUGO", color: "var(--c1)", soft: "#fde3da", text: "ことばで 気持ちを つたえよう" },
@@ -256,7 +274,7 @@ const APPS = [
   { id: "manabiquest", zone: "bouken", name: "学びクエスト", tags: ["ぼうけん"], href: "https://sunny-lotus.github.io/manabiquest/", canva: "https://penguin-90wz32.my.canva.site/",
     shots: ["mq-title", "mq-menu"],
     desc: "あいことばを 入れて、ぼうけんに 出よう。" },
-  { id: "hanamaru-jiten", zone: "kokugo", name: "はなまるじてん", tags: ["4年", "国語", "じてん"], href: "https://sunny-lotus.github.io/hanamaru-jiten/", canva: "https://penguin-90wz32.my.canva.site/daheazp3gyy",
+  { id: "hanamaru-jiten", added: "2026-12-23", zone: "kokugo", name: "はなまるじてん", tags: ["4年", "国語", "じてん"], href: "https://sunny-lotus.github.io/hanamaru-jiten/", canva: "https://penguin-90wz32.my.canva.site/daheazp3gyy",
     shots: ["hj-title", "hj-word", "hj-search"],
     desc: "わからない ことばを ひいて みよう。1万1千より 多い ことばが、やさしい 言い方で のって いるよ。いみが いくつか ある ことばは、①②③で わかるよ。" },
   { id: "sentence-hunter", zone: "kokugo", name: "センテンスハンター", tags: ["国語", "4年"], href: "https://sunny-lotus.github.io/manabi-portal/sentence-hunter/", canva: "https://penguin-90wz32.my.canva.site/dahbzu1py60",
@@ -265,7 +283,7 @@ const APPS = [
   { id: "jukugo-clinic", zone: "kokugo", name: "じゅく語クリニック", tags: ["国語", "4年"], href: "https://sunny-lotus.github.io/manabi-portal/jukugo-clinic/", canva: "https://penguin-90wz32.my.canva.site/dahbzsodik0",
     shots: ["jc-title", "jc-play", "jc-book"],
     desc: "二字じゅく語の くみ立てを 5つの タイプに しんさつしよう" },
-  { id: "karuta-dojo", zone: "kokugo", name: "かるた道場", tags: ["4年", "国語", "百人一首"], href: "https://penguin-90wz32.my.canva.site/dahecskcb5g", canva: "https://penguin-90wz32.my.canva.site/dahecskcb5g",
+  { id: "karuta-dojo", added: "2026-12-22", zone: "kokugo", name: "かるた道場", tags: ["4年", "国語", "百人一首"], href: "https://penguin-90wz32.my.canva.site/dahecskcb5g", canva: "https://penguin-90wz32.my.canva.site/dahecskcb5g",
     shots: ["kr-title", "kr-menu", "kr-map"],
     desc: "五色百人一首で かるたの けいこを しよう。上の句を 聞いて、下の句の 札を とるよ。道場の 相手を たおして、さいごは ボス！" },
   { id: "team-challenge", zone: "bouken", name: "はなまるチームチャレンジ", tags: ["みんなで", "1台"], href: "https://sunny-lotus.github.io/manabi-portal/team-challenge/", canva: "https://penguin-90wz32.my.canva.site/dahbztesge8",
@@ -307,12 +325,13 @@ function vTop() {
       <span class="lion r ${ap(0.95)}">${Lions.svg("niji", "normal")}</span>
     </header>
     <p class="welcome ${ap(1.05)}"><span class="bubble k">ようこそ！ どの エリアで あそぶ？</span></p>
+    ${noticeHTML()}
     <p class="open-hours ${ap(1.1)}"><span>あいている 時間：</span><span>あさ 6時 〜 夕方 5時</span></p>
     <main>
       <div class="tents">${ZONES.map((z, i) => {
         const n = APPS.filter((a) => a.zone === z.key).length;
         return `<button class="tent lift ${ap(1.2 + i * 0.12)};--zc:${z.color}" onclick="location.hash='${z.key}'">
-          <span class="roof"></span>
+          <span class="roof"></span>${APPS.some((a) => a.zone === z.key && isNew(a)) ? NEW_BADGE : ""}
           <span class="body"><h2 class="k"><small>${z.sub}</small>${z.name} エリア</h2><span class="go">▶</span></span>
           <p>${z.text}（${n}こ）</p></button>`;
       }).join("")}</div>
@@ -329,7 +348,7 @@ function crumbHTML(z, a) {
 function vZone(z) {
   const apps = APPS.filter((a) => a.zone === z.key);
   return `<main>${crumbHTML(z)}
-    <div class="apps${apps.length > 4 ? " many five" : apps.length > 3 ? " many" : ""}">${apps.map((a, i) => `<a class="app lift ${ap(0.1 + i * 0.1)}" href="#app/${a.id}">
+    <div class="apps${apps.length > 4 ? " many five" : apps.length > 3 ? " many" : ""}">${apps.map((a, i) => `<a class="app lift ${ap(0.1 + i * 0.1)}" href="#app/${a.id}">${isNew(a) ? NEW_BADGE : ""}
       <img src="${shot(a.shots[0])}" alt="">
       <span class="info2"><span class="chips">${a.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</span><h3 class="k">${esc(a.name)}</h3><p>${esc(a.desc)}</p><span class="play">くわしく 見る ▶</span></span></a>`).join("")}</div>
   </main>`;
@@ -338,6 +357,7 @@ function vZone(z) {
 /* ---------- アトラクションの 案内板 ---------- */
 let cur = 0, curApp = null;
 function vApp(a) {
+  markSeen(a);
   const z = zoneOf(a.zone), many = a.shots.length > 1;
   return `<main>${crumbHTML(z, a)}
     <div class="board">
