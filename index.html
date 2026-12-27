@@ -243,7 +243,7 @@ body.closed .sound-status,body.closed .audio-credits{color:#cfd6ea}
 /* NEW：足して 2週間、まだ その 端末で 案内板を ひらいて いない もの */
 const NEW_DAYS = 14;
 const seenNew = (() => { try { return JSON.parse(localStorage.getItem("manabi-seen")) || {}; } catch (_) { return {}; } })();
-const isFresh = (a) => a.added && (Date.now() - new Date(a.added + "T00:00:00+09:00")) < NEW_DAYS * 864e5;
+const isFresh = (a) => a.added && Date.now() < (a.newUntil ? new Date(a.newUntil + "T00:00:00+09:00").getTime() + 864e5 : new Date(a.added + "T00:00:00+09:00").getTime() + NEW_DAYS * 864e5);
 const isNew = (a) => isFresh(a) && !seenNew[a.id];
 function markSeen(a) { if (!isFresh(a) || seenNew[a.id]) return; seenNew[a.id] = 1; try { localStorage.setItem("manabi-seen", JSON.stringify(seenNew)); } catch (_) {} }
 const NEW_BADGE = '<span class="new">NEW</span>';
@@ -274,7 +274,7 @@ const APPS = [
   { id: "manabiquest", zone: "bouken", name: "学びクエスト", tags: ["ぼうけん"], href: "https://sunny-lotus.github.io/manabiquest/", canva: "https://penguin-90wz32.my.canva.site/",
     shots: ["mq-title", "mq-menu"],
     desc: "あいことばを 入れて、ぼうけんに 出よう。" },
-  { id: "hanamaru-jiten", added: "2026-12-23", zone: "kokugo", name: "はなまるじてん", tags: ["4年", "国語", "じてん"], href: "https://sunny-lotus.github.io/hanamaru-jiten/", canva: "https://penguin-90wz32.my.canva.site/daheazp3gyy",
+  { id: "hanamaru-jiten", added: "2026-12-23", newUntil: "2027-01-15", zone: "kokugo", name: "はなまるじてん", tags: ["4年", "国語", "じてん"], href: "https://sunny-lotus.github.io/hanamaru-jiten/", canva: "https://penguin-90wz32.my.canva.site/daheazp3gyy",
     shots: ["hj-title", "hj-word", "hj-search"],
     desc: "わからない ことばを ひいて みよう。1万1千より 多い ことばが、やさしい 言い方で のって いるよ。いみが いくつか ある ことばは、①②③で わかるよ。" },
   { id: "sentence-hunter", zone: "kokugo", name: "センテンスハンター", tags: ["国語", "4年"], href: "https://sunny-lotus.github.io/manabi-portal/sentence-hunter/", canva: "https://penguin-90wz32.my.canva.site/dahbzu1py60",
@@ -283,7 +283,7 @@ const APPS = [
   { id: "jukugo-clinic", zone: "kokugo", name: "じゅく語クリニック", tags: ["国語", "4年"], href: "https://sunny-lotus.github.io/manabi-portal/jukugo-clinic/", canva: "https://penguin-90wz32.my.canva.site/dahbzsodik0",
     shots: ["jc-title", "jc-play", "jc-book"],
     desc: "二字じゅく語の くみ立てを 5つの タイプに しんさつしよう" },
-  { id: "karuta-dojo", added: "2026-12-22", zone: "kokugo", name: "かるた道場", tags: ["4年", "国語", "百人一首"], href: "https://penguin-90wz32.my.canva.site/dahecskcb5g", canva: "https://penguin-90wz32.my.canva.site/dahecskcb5g",
+  { id: "karuta-dojo", added: "2026-12-22", newUntil: "2027-01-15", zone: "kokugo", name: "かるた道場", tags: ["4年", "国語", "百人一首"], href: "https://penguin-90wz32.my.canva.site/dahecskcb5g", canva: "https://penguin-90wz32.my.canva.site/dahecskcb5g",
     shots: ["kr-title", "kr-menu", "kr-map"],
     desc: "五色百人一首で かるたの けいこを しよう。上の句を 聞いて、下の句の 札を とるよ。道場の 相手を たおして、さいごは ボス！" },
   { id: "team-challenge", zone: "bouken", name: "はなまるチームチャレンジ", tags: ["みんなで", "1台"], href: "https://sunny-lotus.github.io/manabi-portal/team-challenge/", canva: "https://penguin-90wz32.my.canva.site/dahbztesge8",
