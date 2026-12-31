@@ -240,6 +240,25 @@ body.closed .sound-status,body.closed .audio-credits{color:#cfd6ea}
   .rail{margin-top:0;padding-top:4px}
   .audio-credits{margin:0 auto;padding:0 16px}
 }
+/* ブラウザの 欄が ある Chromebook（高さ 640くらい）でも 汽車まで 見せる（2026-12-31） */
+@media (min-width:1300px) and (max-height:740px){
+  .gate .lion{height:88px}
+  .balloons .b{width:56px;height:62px;font-size:28px}
+  .welcome{margin-top:16px}
+  .bubble{padding:0 24px}
+  .notice{margin-top:4px}
+  .notice a{padding:0 16px}
+  .open-hours{margin-top:0}
+  .open-hours + main{padding:8px 24px}
+  .open-hours + main .roof{height:32px}
+  .open-hours + main .new{top:2px}
+  .open-hours + main .body{padding:4px 24px}
+  .open-hours + main .tent p{padding-bottom:8px}
+  .rail .car img{aspect-ratio:2/1}
+  .rail{padding-bottom:20px}
+  .audio-credits summary{min-height:32px}
+  .audio-credits p{margin:0 0 8px}
+}
 @media (max-width:820px){
   .welcome{padding:0 16px}
   .bubble{border-radius:24px}
