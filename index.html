@@ -220,6 +220,35 @@ body.closed .sound-status,body.closed .audio-credits{color:#cfd6ea}
 /* The rail itself scrolls; the track stays underneath the wheels. */
 .rail{overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none;scrollbar-width:none;cursor:grab;background-image:linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),repeating-linear-gradient(90deg,transparent 0 20px,var(--ink) 20px 24px);background-position:left bottom 22px,left bottom 16px,left bottom 16px;background-size:100% 2px,100% 2px,100% 8px;background-repeat:no-repeat}
 .rail::-webkit-scrollbar{display:none}.rail::after{display:none}.rail .train{animation:none}.rail .car{flex-shrink:0;cursor:grab}.rail img{-webkit-user-drag:none}.rail.dragging,.rail.dragging .car,.rail.dragging .engine{cursor:grabbing}.rail:focus-visible{outline:3px solid #2e93dd;outline-offset:-3px}
+/* 入口を 1366×768に 収める・スマホで「あそぶ」を すぐ 見せる（2026-12-31） */
+@media (min-width:1300px) and (max-height:900px){
+  .sound-bar{position:absolute;top:48px;right:16px;width:300px;padding:0;margin:0;z-index:5}
+  .sound-levels .levels{background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);padding:16px;margin-top:8px}
+  .gate{padding-top:0}
+  .gate .lion{height:112px}
+  .balloons{padding-top:0}
+  .balloons .b{width:64px;height:72px;font-size:32px}
+  .balloons .b::after{height:18px}
+  .welcome{margin-top:24px}
+  .bubble{padding:4px 24px}
+  .notice a{padding:2px 16px}
+  .open-hours{margin-top:4px}
+  .open-hours + main{padding:16px 24px}
+  .open-hours + main .roof{height:40px}
+  .open-hours + main .body{padding:8px 24px}
+  .open-hours + main .tent p{padding-bottom:16px}
+  .rail{margin-top:0;padding-top:4px}
+  .audio-credits{margin:0 auto;padding:0 16px}
+}
+@media (max-width:820px){
+  .welcome{padding:0 16px}
+  .bubble{border-radius:24px}
+  .crumb{margin-bottom:8px}
+  .board{gap:16px}
+  .thumbs{display:none}
+  .info p{margin-bottom:16px}
+}
+
 
 </style>
 </head>
@@ -389,7 +418,7 @@ function showShot(i) {
 }
 function flip(d) { showShot(cur + d); }
 document.addEventListener("keydown", (e) => {
-  if (!curApp || curApp.shots.length < 2) return;
+  if (!curApp || curApp.shots.length < 2 || e.target.matches?.("input")) return;
   if (e.key === "ArrowLeft") flip(-1); else if (e.key === "ArrowRight") flip(1);
 });
 
