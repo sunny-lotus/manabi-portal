@@ -358,6 +358,10 @@ function drawFlags() {
 }
 
 /* ---------- ひろば（トップ） ---------- */
+/* お正月（1月1日〜7日）だけの 絵と あいさつ（2027-01-01） */
+const isNewYear = (d = new Date()) => d.getMonth() === 0 && d.getDate() <= 7;
+const NEWYEAR_IMG = "common/img/hana-shougatsu.webp";
+const HELLO = () => (isNewYear() ? "あけまして おめでとう！" : "ようこそ！") + " どの エリアで あそぶ？";
 function vTop() {
   const title = [..."まなびひろば"].map((ch, i) =>
     `<span class="bw" style="--d:${(0.3 + i * 0.09).toFixed(2)}"><span class="b" aria-hidden="true" style="--i:${i};--bc:${BALLOON[i % BALLOON.length]}">${ch}</span></span>`).join("");
@@ -368,11 +372,11 @@ function vTop() {
       <img src="${shot(a.shots[0])}" alt=""><span class="nm">${esc(a.name)}</span></a>`).join("");
   const engine = `<button type="button" class="engine" aria-label="汽笛をならす" title="汽笛をならす"><span class="smoke"></span><span class="smoke"></span><div class="chimney"></div><div class="boiler"></div><div class="cab"></div></button>`;
   return `<header class="gate">
-      <span class="lion ${ap(0.85)}">${Lions.svg("hana", "happy")}</span>
+      <span class="lion ${ap(0.85)}">${isNewYear() ? `<img src="${NEWYEAR_IMG}" alt="" draggable="false">` : Lions.svg("hana", "happy")}</span>
       <h1 class="balloons k" aria-label="まなびひろば">${title}</h1>
       <span class="lion r ${ap(0.95)}">${Lions.svg("niji", "normal")}</span>
     </header>
-    <p class="welcome ${ap(1.05)}"><span class="bubble k">ようこそ！ どの エリアで あそぶ？</span></p>
+    <p class="welcome ${ap(1.05)}"><span class="bubble k">${HELLO()}</span></p>
     ${noticeHTML()}
     <p class="open-hours ${ap(1.1)}"><span>あいている 時間：</span><span>あさ 6時 〜 夕方 5時</span></p>
     <main>
@@ -548,6 +552,7 @@ function paintSky() {
   document.body.classList.toggle("evening", !isLocked() && isEvening());
 }
 function vClosed() {
+  const now = new Date(), early = now.getHours() < OPEN_HOUR; // 夜中の 0時から あさ6時までは「まだ」
   const title = [..."まなびひろば"].map((ch, i) =>
     `<span class="bw" style="--d:${(0.3 + i * 0.09).toFixed(2)}"><span class="b" aria-hidden="true" style="--i:${i};--bc:${BALLOON[i % BALLOON.length]}">${ch}</span></span>`).join("");
   return `<header class="gate">
@@ -556,8 +561,8 @@ function vClosed() {
       <span class="lion r ${ap(0.95)}">${Lions.svg("niji", "normal")}</span>
     </header>
     <section class="closed-sign ${ap(1.05)}" role="status">
-      <h2 class="k">きょうの まなびひろばは おしまい</h2>
-      <p class="k">また あしたの あさ あおうね。</p>
+      <h2 class="k">${early ? "まなびひろばは まだ おやすみ中" : "きょうの まなびひろばは おしまい"}</h2>
+      <p class="k">${early ? "あさ 6時に ひらくよ。まっててね。" : now.getDay() === 0 ? "あしたは 月曜日。ゲームは 定休日だよ。" : "また あしたの あさ あおうね。"}</p>
       <span class="hours"><span>あいている 時間：</span><span>あさ 6時 〜 夕方 5時</span></span>
     </section>`;
 }
