@@ -2,7 +2,8 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>採点ゲーム</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Klee+One:wght@600&display=swap" rel="stylesheet">
+<script>/* 字は あとから 読みこむ。字の サーバーが おそくても、ゲームは 先に 出る（白い 画面で またせない） */
+{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Klee+One:wght@600&display=swap';document.head.append(l)}</script>
 <style>
 :root{--paper:#fbf7f0;--ink:#2b2118;--mute:#6f6355;--line:#d9cdbb;--red:#d63a2a;--pencil:#4a4a52;--desk:#e9d8bd;--r:14px}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -10,7 +11,7 @@ html,body{margin:0;min-height:100%}
 body{font:16px/1.6 "BIZ UDPGothic",sans-serif;color:var(--ink);background:var(--desk);word-break:keep-all;overflow-wrap:anywhere}
 button{font:inherit;color:inherit}
 h1,h2,p{margin:0}rt{font-size:10px;font-weight:400}
-.k{font-family:"Klee One",serif;font-weight:600}
+.k{font-family:"Klee One","UD Digi Kyokasho N-R","BIZ UDPGothic",sans-serif;font-weight:600}
 .btn{border:2px solid var(--ink);border-radius:var(--r);background:#fff;padding:8px 16px;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .15s}
 .btn:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 4px 0 var(--ink)}
 .btn:active:not(:disabled){transform:translateY(1px);box-shadow:none}
@@ -99,21 +100,26 @@ td:first-child{font-weight:700;width:36px;font-size:20px}td.j{width:150px}
 td .k{font-size:20px;display:block;line-height:1.5}.ng-a{text-decoration:line-through 2px #d63a2a}.ok-a{display:inline-block;margin-left:16px;font-size:16px;color:#1f5f3e;background:#dff2e6;border-radius:8px;padding:0 8px;font-family:'BIZ UDPGothic',sans-serif}.peek .p.hon{border:3px solid #2c7a52;background:#dff2e6}.peek .p.hon.at{box-shadow:0 0 0 3px #2e73b8}.hon-k{color:#1f5f3e;background:#dff2e6;border-radius:8px;padding:0 4px}.fuda{display:block;margin-top:4px}
 /* 見なおす画面：広い画面では、札を ○✓ボタンの 場所に 出して、高さを ふやさない（きみの 丸つけは 左上の しるしで 見える） */
 .ox .fuda{display:none}
-@media(min-width:1100px){.peek .t .fuda,.peek .ox button{display:none}.peek .ox .fuda{display:block;margin:0}.peek .ox .fuda span{white-space:nowrap;min-width:64px;text-align:center;padding:4px 5px;border-radius:14px}.peek .q{padding-top:8px;padding-bottom:8px}}.fuda span{font-size:13px;padding:0 8px}.ck{font-size:20px;line-height:1;font-weight:700}.ck2{font-family:'Klee One',serif;font-size:20px;line-height:1;font-weight:600;vertical-align:-2px}.say .ck{font-size:28px}li .ck{font-family:'Klee One',serif;font-size:28px;vertical-align:-4px}.peek .ox,.peek .p{pointer-events:none}.mei{display:table;margin-top:8px;font-style:normal;font-size:13px;font-weight:700;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:0 8px;background:#fff}.basho{display:block;margin-top:4px;font-size:13px;color:#2e73b8;font-weight:700}
+@media(min-width:1100px){.peek .t .fuda,.peek .ox button{display:none}.peek .ox .fuda{display:block;margin:0}.peek .ox .fuda span{white-space:nowrap;min-width:64px;text-align:center;padding:4px 5px;border-radius:14px}.peek .q{padding-top:8px;padding-bottom:8px}}.fuda span{font-size:13px;padding:0 8px}.ck{font-size:20px;line-height:1;font-weight:700}.ck2{font-family:'Klee One','UD Digi Kyokasho N-R','BIZ UDPGothic',sans-serif;font-size:20px;line-height:1;font-weight:600;vertical-align:-2px}.say .ck{font-size:28px}li .ck{font-family:'Klee One','UD Digi Kyokasho N-R','BIZ UDPGothic',sans-serif;font-size:28px;vertical-align:-4px}.peek .ox,.peek .p{pointer-events:none}.mei{display:table;margin-top:8px;font-style:normal;font-size:13px;font-weight:700;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:0 8px;background:#fff}.basho{display:block;margin-top:4px;font-size:13px;color:#2e73b8;font-weight:700}
+/* 高さが 足りない 画面では、右の 帯を つめて「校長先生に 出す」まで 見えるように する */
+@media(min-width:1061px) and (max-height:540px){.side.ask img{display:none}.side .why{gap:4px}.side .why .btn{padding:4px 16px}}
+@media(min-width:1061px) and (max-height:700px){/* Chromebookの ブラウザの 高さ（630pxくらい）でも、答案が まるごと 見えるように 余白を つめる */header{padding:0 24px;min-height:48px}header h1{padding-top:4px}main{padding:8px 24px}.sheet{padding:8px 24px}.q,.q:nth-child(n+4){min-height:0;padding:8px 16px}.q .mark{top:0}.side{gap:8px}.side .say{min-height:0;padding:8px 16px;margin-bottom:8px}.side img{height:160px}.side.ask img{height:56px}.rank .nokora{margin:0}.res{align-items:start}.rank{position:sticky;top:16px}.res .rank img{height:96px}.ttl{min-height:0}}
 @media(max-width:1060px){.q .why{display:flex;margin-top:16px}.side .why{display:none}.side.ask img{height:110px}.ttl{grid-template-columns:minmax(0,1fr);gap:16px;min-height:0}.ttl .lions img{height:150px}.ttl .lions img+img{height:110px}.lv{grid-template-columns:minmax(0,1fr)}header{flex-wrap:wrap;padding:8px 16px}.tabs{margin:0;flex-wrap:wrap}main{grid-template-columns:minmax(0,1fr);padding:16px;gap:16px}
  .sheet{padding:16px 8px}.qs{display:block;touch-action:pan-y}.q,.q:nth-child(n+4){border:0;border-top:1px solid var(--line);min-height:0}
- .side{display:grid;grid-template-columns:56px 1fr;gap:8px;align-items:center;position:sticky;bottom:0;z-index:5;background:var(--desk);margin:0 -16px -16px;padding:8px 16px;border-top:2px solid var(--ink)}.side img,.side.ask img{height:56px;order:-1}.say{font-size:16px;min-height:0;padding:8px}.say::after{display:none}.side .btn{grid-column:1/-1;padding:4px 16px}.side .btn.main{font-size:16px}
+ .side{display:grid;grid-template-columns:56px 1fr;gap:8px;align-items:center;position:sticky;bottom:0;z-index:5;background:var(--desk);margin:0 -16px -16px;padding:8px 16px;border-top:2px solid var(--ink)}.side img,.side.ask img{height:56px;order:-1}.say{font-size:16px;min-height:0;padding:8px}.say::after{display:none}.side .btn{grid-column:1/-1;padding:4px 16px}.side .btn.main{font-size:16px;min-height:48px}
 
  .res{grid-template-columns:minmax(0,1fr);gap:16px}.rank{display:grid;grid-template-columns:88px 1fr 1fr;gap:8px;align-items:center}.rank img{height:88px;grid-row:span 2}.rank p{font-size:16px;grid-column:2/4}.rank .r{font-size:20px;padding:4px 16px;grid-column:2/4;justify-self:start}.rank .btn{margin-top:0;grid-column:1/4}.sheet .top{gap:8px}.sheet .top h2{font-size:16px}.sheet .top .nm{font-size:16px;padding:0 4px}td.j{width:auto}td{padding:8px 4px}tr{display:grid;grid-template-columns:32px 1fr;align-items:center;border-bottom:1px solid var(--line)}td{border:0}td:last-child{grid-column:1/-1;padding-top:0}}
+/* 指で おす 画面では、まちがいの 場所を 大きくする */
+@media(max-width:1060px){.p{min-height:40px;line-height:36px}.hs .p{line-height:36px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* いつもの 大きい QR */
 #qrd{position:fixed;inset:0;width:var(--W,100vw);height:var(--H,100dvh);max-width:none;max-height:none;margin:0;padding:16px;border:0;background:#fff;color:var(--ink);overflow:auto}
 #qrd::backdrop{background:#fff}
 #qrd[open]{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;justify-items:center;gap:16px}
 #qrd .tx{text-align:center;max-width:100%}#qrd h2{font-size:28px}
-#qrd .nm{font-family:"Klee One",serif;font-weight:600;margin:8px 0;font-size:min(80px,calc((var(--W,100vw)*.44 - 64px)/var(--n,4)));line-height:1.3;white-space:nowrap}
+#qrd .nm{font-family:"Klee One","UD Digi Kyokasho N-R","BIZ UDPGothic",sans-serif;font-weight:600;margin:8px 0;font-size:min(80px,calc((var(--W,100vw)*.44 - 64px)/var(--n,4)));line-height:1.3;white-space:nowrap}
 #qrd .big{display:block;width:min(calc(var(--H,100dvh) - 32px),calc(var(--W,100vw)*.56));height:auto;image-rendering:pixelated}
-#qrd p{font-size:20px}#qrd .row2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+#qrd p{font-size:20px}.basho .wa{color:#1f5f3e}@media(min-width:1061px) and (max-height:800px){.res td{padding-top:8px;padding-bottom:8px}}.rank .nokora,#qrd .nokora{font-size:13px;color:#a32020;line-height:1.6}@media(max-width:1060px){.rank .nokora{grid-column:1/4}}#qrd .row2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
 #qrd input[type=text]{font:inherit;font-size:20px;width:260px;max-width:100%;padding:8px 16px;border:2px solid var(--ink);border-radius:var(--r)}
 #qrd .er{color:#a32020;font-size:16px;min-height:26px}#qrd video{width:min(100%,420px);border:2px solid var(--ink);border-radius:var(--r);margin-top:16px}
 #qrd.tate[open]{grid-template-columns:minmax(0,1fr);align-content:center}#qrd.tate .big{width:min(calc(var(--W,100vw) - 32px),calc(var(--H,100dvh) - 340px))}#qrd.tate .nm{font-size:min(56px,calc((var(--W,100vw) - 32px)/var(--n,4)))}
@@ -11151,9 +11157,14 @@ let Q=[],M,last,done,peek=false,play=false,lv=1,seen=[];try{seen=(localStorage.g
 const ANI=['ペンギン','リス','カメ','ウサギ','ネコ','コアラ','パンダ','キツネ'];let who=ANI[0];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 // 上の段：筆算・角・どれか1つ　下の段：がい数・計算のきまり。×が 2〜4問に なるように えらぶ。さいきん 出た 問題は あとまわし
-function makeTest(){const pool=ALL.filter(q=>q.lv===lv),U=['わり算の筆算','角の大きさ','がい数','計算のきまり'];
- const pick=(f,used)=>shuf(pool.filter(q=>f(q)&&!used.includes(q))).sort((a,b)=>seen.lastIndexOf(a.id)-seen.lastIndexOf(b.id))[0];let t;
- for(let n=0;n<200;n++){t=[];const u=k=>pick(q=>q.u===k,t);for(const k of [U[0],U[1]])t.push(u(k));const g=u(U[2]);t.push(g);const c=u(U[3]);t.push(c);t.splice(2,0,shuf(pool.filter(q=>!t.includes(q)&&!seen.slice(-10).includes(q.id)))[0]||pick(()=>true,t));const x=t.filter(q=>!q.ok).length;if(x>=2&&x<=4)break;if(n>20)seen=seen.slice(5)}
+/* 採点を まちがえた 問題は、1まい あいだを おいて 2まいめの テストに また 出す（正しく 採点できたら 消す）。[番号, のこり まい数] */
+let mata=[];try{mata=JSON.parse(localStorage.getItem('saiten-mata')||'[]').filter(a=>Array.isArray(a)&&ALL.some(q=>q.id===a[0]))}catch(e){mata=[]}
+const mataKeep=()=>{try{localStorage.setItem('saiten-mata',JSON.stringify(mata))}catch(e){}};
+const mataAdd=()=>{Q.forEach((q,i)=>{mata=mata.filter(a=>a[0]!==q.id);if(judge(i)[0]!=='ok')mata.push([q.id,1])});mataKeep()};
+function makeTest(){const pool=ALL.filter(q=>q.lv===lv),U=['わり算の筆算','角の大きさ','がい数','計算のきまり'],due=mata.filter(a=>a[1]<=0&&pool.some(q=>q.id===a[0])).map(a=>a[0]);let hot=true;const at=q=>hot&&due.includes(q.id)?-2:seen.lastIndexOf(q.id);
+ const pick=(f,used)=>shuf(pool.filter(q=>f(q)&&!used.includes(q))).sort((a,b)=>at(a)-at(b))[0];let t;
+ for(let n=0;n<200;n++){hot=n<100;t=[];const u=k=>pick(q=>q.u===k,t);for(const k of [U[0],U[1]])t.push(u(k));const g=u(U[2]);t.push(g);const c=u(U[3]);t.push(c);t.splice(2,0,(hot&&shuf(pool.filter(q=>!t.includes(q)&&due.includes(q.id)))[0])||shuf(pool.filter(q=>!t.includes(q)&&!seen.slice(-10).includes(q.id)))[0]||pick(()=>true,t));const x=t.filter(q=>!q.ok).length;if(x>=2&&x<=4)break;if(n>20)seen=seen.slice(5)}
+ mata.forEach(a=>{if(a[1]>0&&pool.some(q=>q.id===a[0]))a[1]--});mataKeep();
  seen=seen.concat(t.map(q=>q.id)).slice(-20);try{localStorage.setItem('saiten-seen',seen.join(','))}catch(e){}t.forEach(q=>{q.opt=shuf(q.why)});who=shuf(ANI)[0];return t}
 const $=s=>document.querySelector(s);
 const full=i=>M[i].v==='o'||(M[i].v==='x'&&M[i].at!=null&&(lv===1||M[i].w!=null));
@@ -11164,17 +11175,29 @@ function reset(){peek=false;Q=makeTest();M=Q.map(()=>({v:null,at:null,w:null}));
 const num=i=>'①②③④⑤'[i];
 function cell(i){const m=M[i],q=Q[i];return `<section class="q ${m.v==='x'?'pick':''} ${i===last&&m.v==='x'?'now':''}" data-i="${i}"><div class="t"><span>${num(i)}</span><span>${rb(q.t)}${peek?`<span class="fuda j"><span class="${judge(i)[0]}">${judge(i)[1].replace('✓','<b class="ck">✓</b>')}</span></span>`:''}</span></div><div class="b"><div class="work k ${FIG[q.id]?'col':''}">${view(q)}</div><div class="ox"><button type="button" data-v="o" aria-label="${i+1}番を 丸に する" aria-pressed="${m.v==='o'}">${O}</button><button type="button" data-v="x" aria-label="${i+1}番を チェックに する" aria-pressed="${m.v==='x'}">${X}</button>${peek?`<span class="fuda j" aria-hidden="true"><span class="${judge(i)[0]}">${judge(i)[1].replace(/ /g,'<br>').replace('✓','<b class="ck">✓</b>')}</span></span>`:''}</div></div>${m.v?(m.ink?te(m.ink):m.v==='o'?MO:MX):''}${asking(i)?whyBox(i):''}</section>`}
 const asking=i=>lv===2&&i===last&&M[i].v==='x'&&M[i].at!=null;
+/* せまい 画面を 指で つかうときは、なぞると 画面が 動き、手がきは できない（.qs の pan-y と 同じ はば）。ことばを ボタンの 案内に する */
+const yubi=()=>matchMedia('(max-width:1060px) and (pointer:coarse)').matches;
 function talk(){const n=Q.filter((_,i)=>full(i)).length,l=last!=null?M[last]:null;
  if(n===5)return['hana','ぜんぶ 見たね。<br>もう 1回 見てから 出そう！'];
- if(l&&l.v==='x'&&l.at==null)return['find',`${who}さんの 答えに チェックを つけたね。どこから ちがうかな。その 場所を おしてね。`];
+ if(l&&l.v==='x'&&l.at==null)return['find',`${num(last)}で、${who}さんの 答えに チェックを つけたね。どこから ちがうかな。その 場所を おしてね。`];
  if(last!=null&&asking(last)&&l.w==null)return['find',`${num(last)}で、${who}さんは どうして まちがえたのかな。`];
  if(n)return['hana',`あと ${5-n}問。<br>じっくり 見よう！`];
+ if(yubi())return['hana','答<ruby>案<rt>あん</rt></ruby>を 見て、○か <b class="ck">✓</b>の ボタンを おしてね！'];
  return['hana','答<ruby>案<rt>あん</rt></ruby>の 上に、赤えんぴつで ○か <b class="ck">✓</b>を かこう！<br>ボタンでも いいよ。']}
 /* 5問 見おわって「出す」が おせるように なった 1回めだけ、ボタンが ぴょんと はねて 知らせる */
 let wasOk=false;
 function side(){if(peek)return `<aside class="side"><div class="say k"><div>きみの 丸つけと、校長先生の チェックだよ。<br><span class="hon-k">みどり</span>が 本当の まちがいの 場所。</div></div><img src="${IMG.find}" alt="はなまらいおん"><button class="btn main" id="back">けっかに もどる</button></aside>`;const [g,s]=talk(),ok=Q.every((_,i)=>full(i)),a=last!=null&&asking(last),was=wasOk;wasOk=ok;return `<aside class="side ${a?'ask':''}"><div class="say k" aria-live="polite"><div>${s}</div></div>${a?whyBox(last):''}<img src="${IMG[g]}" alt="はなまらいおん"><button class="btn main${ok&&!was?' ready':''}" id="out" ${ok?'':'disabled'}>校長先生に 出す</button></aside>`}
-function title(){play=false;done=false;keep();$('#home').hidden=true;const a=sg(card);$('#m').innerHTML=`<div class="ttl"><div class="lions"><img src="${IMG.hana}" alt="はなまらいおん"><img src="${IMG.niji}" alt="にじまらいおん"></div><div class="r"><div class="say k"><div>きみは きょうから 先生！<br>テストの 丸つけを たのんだよ。</div></div><ol class="how"><li>答<ruby>案<rt>あん</rt></ruby>の 上に、○か <b class="ck">✓</b>を かく。</li><li><b class="ck">✓</b>は、友だちが まちがえた ところを おす。</li><li>校長先生に 出して、見て もらう。</li></ol><div class="lv"><button class="btn" data-lv="1"><b>レベル1</b><span>まちがいを 見つける</span>${a[3]?`<em class="mei">名人 ${a[3]}回</em>`:''}</button><button class="btn" data-lv="2"><b>レベル2</b><span>まちがえた わけも えらぶ</span>${a[5]?`<em class="mei">名人 ${a[5]}回</em>`:''}</button></div><div class="mine">${a[0]?`<span>${card.name?card.name+'さんの ':''}きろく：<b>${a[0]}回</b>　正しく ${SAI} <b>${a[1]}問</b>　${SAI}名人 <b>${a[3]+a[5]}回</b></span>`:'<span>前の きろくが ある人は：</span><button class="btn" id="readq">QRを よみこむ</button>'}</div></div></div>`}
-function draw(still){document.body.classList.toggle('still',!!still);keep();$('#home').hidden=false;
+/* きろくを のこせない 端末（ブラウザの 設定など）では、とじる 前に QRを のこすように 知らせる */
+const okSave=(()=>{try{localStorage.setItem('saiten-t','1');localStorage.removeItem('saiten-t');return true}catch(e){return false}})();
+const nokoranai=()=>okSave?'':'<p class="nokora">この 画面では、とじると きろくが きえるよ。<br>おわる 前に QRを のこしてね。</p>';
+function title(){play=false;done=false;keep();fresh();$('#home').hidden=true;const a=sg(card);$('#m').innerHTML=`<div class="ttl"><div class="lions"><img src="${IMG.hana}" alt="はなまらいおん"><img src="${IMG.niji}" alt="にじまらいおん"></div><div class="r"><div class="say k"><div>きみは きょうから 先生！<br>テストの 丸つけを たのんだよ。</div></div><ol class="how"><li>答<ruby>案<rt>あん</rt></ruby>${yubi()?'を 見て、○か <b class="ck">✓</b>の ボタンを おす。':'の 上に、○か <b class="ck">✓</b>を かく。'}</li><li><b class="ck">✓</b>は、友だちが まちがえた ところを おす。</li><li>校長先生に 出して、見て もらう。</li></ol><div class="lv"><button class="btn" data-lv="1"><b>レベル1</b><span>まちがいを 見つける</span>${a[3]?`<em class="mei">名人 ${a[3]}回</em>`:''}</button><button class="btn" data-lv="2"><b>レベル2</b><span>まちがえた わけも えらぶ</span>${a[5]?`<em class="mei">名人 ${a[5]}回</em>`:''}</button></div><div class="mine">${a[0]?`<span>${card.name?card.name+'さんの ':''}きろく：<b>${a[0]}回</b>　正しく ${SAI} <b>${a[1]}問</b>　${SAI}名人 <b>${a[3]+a[5]}回</b></span>`:'<span>前の きろくが ある人は：</span><button class="btn" id="readq">QRを よみこむ</button>'}</div></div></div>`}
+/* ひらいた 問題が 画面の 外なら、見える ところまで 動かす（せまい 画面では 下の ライオンの 帯に かくれない ように） */
+const miseru=()=>{const q=document.querySelector('.q.now'),s=$('.side');if(!q||!s)return;const b=q.getBoundingClientRect(),a=s.getBoundingClientRect(),end=(a.left<b.right?Math.min(a.top,innerHeight):innerHeight)-8;
+ if(b.top>=8&&b.bottom<=end)return;const up=b.top-8,down=b.bottom-end,fit=b.height<=end-8;
+ scrollBy({top:fit?(b.top<8?up:down):asking(last)?down:up,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+/* 5問とも ○✓が ついたのに、場所や わけが まだの 問題が あるときは、その 問題を ひらく（どれが のこりか 分かるように） */
+const nokori=()=>{if(done||peek||!M.every(m=>m.v)||(last!=null&&!full(last)))return;const j=M.findIndex((_,i)=>!full(i));if(j>=0){last=j;requestAnimationFrame(miseru)}};
+function draw(still){nokori();document.body.classList.toggle('still',!!still);keep();$('#home').hidden=false;
  if(done&&!peek)return result();
  $('#m').innerHTML=`<article class="sheet ${peek?'peek':''}"><div class="top"><h2>4年 算数の テスト</h2><div class="nm k">名前　${who}</div></div><div class="qs">${Q.map((_,i)=>cell(i)).join('')}</div></article>`+side();
  document.querySelectorAll('.q').forEach(s=>{const m=M[s.dataset.i];s.querySelectorAll('.p').forEach(p=>{const on=m.v==='x';p.tabIndex=on?0:-1;p.classList.toggle('at',on&&m.at==p.dataset.p);p.setAttribute('aria-pressed',on&&m.at==p.dataset.p);if(peek&&!Q[s.dataset.i].ok&&Q[s.dataset.i].err.includes(+p.dataset.p))p.classList.add('hon')})})}
@@ -11186,17 +11209,17 @@ const cut=t=>{let i=t.lastIndexOf('　');i=i<0?t.lastIndexOf('＝'):i+1;return r
 const loc=(q,k)=>q.n&&!/^\s*答え/.test(q.lines[k])?(k===0?'商の「'+q.lines[0].replace(/\s/g,'')+'」':'筆算の「'+q.lines[k].trim()+'」の 行'):'「'+rb(q.lines[k].trim())+'」';
 function result(){const j=Q.map((_,i)=>judge(i)),n=j.filter(a=>a[0]==='ok').length;
  const r=n===5?SAI+'名人':n===4?'ベテラン先生':n===3?'先生':'見習い先生';
- $('#m').innerHTML=`<div class="res"><div class="rank"><img src="${IMG.niji}" alt="にじまらいおん"><p>5問の うち <b>${n}問</b> 正しく ${SAI}</p><div class="r">${r}</div>${lv===1&&n===5?'<button class="btn main" id="up">レベル2に ちょうせん</button><button class="btn" id="again">レベル1を もう 1回</button>':'<button class="btn main" id="again">もう 1回</button>'}<button class="btn" id="peek">答<ruby>案<rt>あん</rt></ruby>を 見なおす</button><button class="btn" id="rec2">きろくを QRで のこす</button></div><article class="sheet"><div class="top"><h2>校長チェック</h2><div class="nm k">レベル${lv}</div></div><table><tbody>${Q.map((q,i)=>`<tr><td>${num(i)}</td><td class="j"><span class="${j[i][0]}">${j[i][1].replace('✓','<b class="ck">✓</b>')}</span></td><td><span class="k">${q.ok?rb(summ(q)):cut(summ(q))+'<b class="ok-a">正しい 答え '+rb(q.ans)+'</b>'}</span>${lv===2&&!q.ok?`<b>${rb(q.why[0])}。</b>`:''}${rb(q.x)}${q.ok?(j[i][1].startsWith('正しいのに')&&M[i].at!=null&&q.lines[M[i].at]!=null?`<small class="basho"><span class="kimi">きみが <b class="ck2">✓</b>を つけた 場所：${loc(q,M[i].at)}</span>　<span class="kimi">ここは 正しいよ</span></small>`:''):`<small class="basho">まちがいの 場所：${loc(q,q.err[0])}${j[i][1]==='場所が ちがう'&&M[i].at!=null&&q.lines[M[i].at]!=null?`　<span class="kimi">きみが おした 場所：<s>${loc(q,M[i].at)}</s><span class="yomi">（ちがう）</span></span>`:''}${j[i][1]==='わけが ちがう'&&M[i].w?`　<span class="kimi">きみの わけ：<s>${rb(M[i].w)}</s><span class="yomi">（ちがう）</span></span>`:''}</small>`}</td></tr>`).join('')}</tbody></table></article></div>`;scrollTo(0,0)}
+ $('#m').innerHTML=`<div class="res"><div class="rank"><img src="${IMG.niji}" alt="にじまらいおん"><p>5問の うち <b>${n}問</b> 正しく ${SAI}</p><div class="r">${r}</div>${lv===1&&n===5?'<button class="btn main" id="up">レベル2に ちょうせん</button><button class="btn" id="again">レベル1を もう 1回</button>':'<button class="btn main" id="again">もう 1回</button>'}<button class="btn" id="peek">答<ruby>案<rt>あん</rt></ruby>を 見なおす</button><button class="btn" id="rec2">きろくを QRで のこす</button>${nokoranai()}</div><article class="sheet"><div class="top"><h2>校長チェック</h2><div class="nm k">レベル${lv}</div></div><table><tbody>${Q.map((q,i)=>`<tr><td>${num(i)}</td><td class="j"><span class="${j[i][0]}">${j[i][1].replace('✓','<b class="ck">✓</b>')}</span></td><td><span class="k">${q.ok?rb(summ(q)):cut(summ(q))+'<b class="ok-a">正しい 答え '+rb(q.ans)+'</b>'}</span>${lv===2&&!q.ok?`<b>${rb(q.why[0])}。</b>`:''}${rb(q.x)}${q.ok?(j[i][1].startsWith('正しいのに')&&M[i].at!=null&&q.lines[M[i].at]!=null?`<small class="basho"><span class="kimi">きみが <b class="ck2">✓</b>を つけた 場所：${loc(q,M[i].at)}</span>　<span class="kimi">ここは 正しいよ</span></small>`:''):`<small class="basho">まちがいの 場所：${q.err.map(k=>loc(q,k)).join(' か ')}${j[i][1]==='場所が ちがう'&&M[i].at!=null&&q.lines[M[i].at]!=null?`　<span class="kimi">きみが おした 場所：<s>${loc(q,M[i].at)}</s><span class="yomi">（ちがう）</span></span>`:''}${lv===2&&j[i][1]==='場所が ちがう'&&M[i].w===q.why[0]?'　<span class="kimi wa">わけは 正しいよ</span>':''}${lv===2&&/ちがう/.test(j[i][1])&&M[i].w&&M[i].w!==q.why[0]?`　<span class="kimi">きみの わけ：<s>${rb(M[i].w)}</s><span class="yomi">（ちがう）</span></span>`:''}</small>`}</td></tr>`).join('')}</tbody></table></article></div>`;scrollTo(0,0)}
 /* キーボードで おした ときだけ、作りなおした 画面の 次に 使う ボタンへ 位置を 動かす */
 const kb=(e,sel)=>{if(!e.detail)document.querySelector(sel)?.focus({preventScroll:true})};
 $('#m').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.id==='readq'){openRec();return paintRead()}
  if(b.dataset.lv){lv=+b.dataset.lv;reset();draw();scrollTo(0,0);return kb(e,'.q .ox button')}
- if(b.id==='rec2')return openRec();if(b.id==='out'){if(!Q.every((_,i)=>full(i)))return;done=true;addRec();draw();return kb(e,'#up,#again')}if(b.id==='again'||b.id==='up'){if(b.id==='up')lv=2;reset();draw();scrollTo(0,0);return kb(e,'.q .ox button')}
+ if(b.id==='rec2')return openRec();if(b.id==='out'){if(!Q.every((_,i)=>full(i)))return;done=true;addRec();mataAdd();draw();return kb(e,'#up,#again')}if(b.id==='again'||b.id==='up'){if(b.id==='up')lv=2;reset();draw();scrollTo(0,0);return kb(e,'.q .ox button')}
  const y=scrollY,s=b.closest('.q');
  if(b.id==='peek'||b.id==='back'){peek=b.id==='peek';draw(true);scrollTo(0,0);return kb(e,peek?'#back':'#peek')}
  if(done)return;
- if(b.dataset.w){const i=+b.dataset.i;M[i].w=b.dataset.w;last=i;draw(true);scrollTo(0,y);[...document.querySelectorAll('.why .btn')].find(x=>x.dataset.w===M[i].w&&x.offsetParent)?.focus({preventScroll:true});return}
+ if(b.dataset.w){const i=+b.dataset.i;M[i].w=b.dataset.w;last=i;draw(true);scrollTo(0,y);([...document.querySelectorAll('.why .btn')].find(x=>+x.dataset.i===i&&x.dataset.w===M[i].w&&x.offsetParent)||(e.detail?null:document.querySelector('.q.now .p')))?.focus({preventScroll:true});return}
  if(!s)return;const i=+s.dataset.i,m=M[i];
  if(b.dataset.v){last=i;m.ink=null;if(m.v!==b.dataset.v){m.v=b.dataset.v;m.at=null;m.w=null}}
  else{if(m.v!=='x')return;last=i;m.at=+b.dataset.p}
@@ -11205,8 +11228,10 @@ $('#m').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
  if(b.dataset.v){ns.querySelectorAll('.mark path').forEach(p=>p.style.animation='draw .5s ease-out both');if(!e.detail)(m.v==='x'&&ns.querySelector('.p')||ns.querySelector(`[data-v="${m.v}"]`)).focus({preventScroll:true})}else if(!e.detail)ns.querySelector(`[data-p="${m.at}"]`).focus({preventScroll:true})});
 // とちゅうで うっかり おしても 消えないように、2回 おすと もどる
 const busyNow=()=>play&&!done&&M&&M.some(m=>m.v);
-{const L=document.querySelector('header a.btn'),t0=L.textContent;let T=null;L.addEventListener('click',e=>{if(L.target==='_blank'||!busyNow()||T){clearTimeout(T);T=null;L.textContent=t0;return}e.preventDefault();L.style.minWidth=L.offsetWidth+'px';L.textContent='もう 1回 おす';T=setTimeout(()=>{T=null;L.textContent=t0},3000)})}
-let homeT=null;$('#home').onclick=()=>{const h=$('#home'),busy=play&&!done&&M&&M.some(m=>m.v);if(busy&&!homeT){h.style.minWidth=h.offsetWidth+'px';h.textContent='もう 1回 おす';homeT=setTimeout(()=>{homeT=null;h.textContent='はじめの 画面'},3000);return}clearTimeout(homeT);homeT=null;h.textContent='はじめの 画面';title()};
+/* ダブルクリックや 連打の 2回めは「もう 1回」に 数えない（前の おしから 0.7秒 あいたら 数える） */
+const rend=()=>{let t=-1e9;return()=>{const n=performance.now(),f=n-t<700;t=n;return f}};
+{const L=document.querySelector('header a.btn'),t0=L.textContent;let T=null;const hay=rend();L.addEventListener('click',e=>{if(hay()&&T&&L.target!=='_blank')return e.preventDefault();if(L.target==='_blank'||!busyNow()||T){clearTimeout(T);T=null;L.textContent=t0;return}e.preventDefault();L.style.minWidth=L.offsetWidth+'px';L.textContent='もう 1回 おす';T=setTimeout(()=>{T=null;L.textContent=t0},3000)})}
+let homeT=null;const homeHay=rend();$('#home').onclick=()=>{if(homeHay()&&homeT)return;const h=$('#home'),busy=play&&!done&&M&&M.some(m=>m.v);if(busy&&!homeT){h.style.minWidth=h.offsetWidth+'px';h.textContent='もう 1回 おす';homeT=setTimeout(()=>{homeT=null;h.textContent='はじめの 画面'},3000);return}clearTimeout(homeT);homeT=null;h.textContent='はじめの 画面';title()};
 /* ===== 手で かく 丸つけ ===== */
 const te=k=>{const z=Math.max(k.w,k.h,1),x=(k.w-z)/2,y=(k.h-z)/2;return `<svg class="mark te" viewBox="${x} ${y} ${z} ${z}" aria-hidden="true"><path d="${k.d}"/></svg>`};
 const dis=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),len=p=>p.slice(1).reduce((s,b,i)=>s+dis(p[i],b),0),str=p=>dis(p[0],p[p.length-1])/(len(p)||1);
@@ -11224,26 +11249,38 @@ function read(S){if(S.length>=2){const [a,b]=S.slice(-2).map(p=>even(p));if(str(
  const tw=(a,b,c)=>{let t=Math.abs(Math.atan2(c[1]-b[1],c[0]-b[0])-Math.atan2(b[1]-a[1],b[0]-a[0]));return t>Math.PI?2*Math.PI-t:t},sharp=mi>3&&mi<28&&tw(p[mi-4],p[mi],p[mi+4])>.9;
  return sharp&&gap>.3&&str(p.slice(0,mi+1))>.8&&str(p.slice(mi))>.8?'x':''}
 let pen=null,inkT=null,noClick=false;
+/* かき始めが となりの 問題や 用紙の はしでも、線が いちばん 多く 通った 問題に つける（○✓の ボタンの 上から かき始めても よい） */
+const near=p=>{let q=null,m=1e9;for(const e of document.querySelectorAll('.q')){const r=e.getBoundingClientRect(),d=Math.hypot(Math.max(r.left-p[0],0,p[0]-r.right),Math.max(r.top-p[1],0,p[1]-r.bottom));if(d<m){m=d;q=e}}return q};
+const nerai=()=>{const n=new Map();for(const s of pen.S)for(const a of even(s)){const q=near([a[0]+pen.o[0],a[1]+pen.o[1]]);n.set(q,(n.get(q)||0)+1)}const q=[...n].sort((a,b)=>b[1]-a[1])[0][0];if(q===pen.q)return;
+ const r=q.getBoundingClientRect(),o=[r.left+q.clientLeft,r.top+q.clientTop],x=pen.o[0]-o[0],y=pen.o[1]-o[1];pen.S=pen.S.map(s=>s.map(a=>[a[0]+x,a[1]+y]));pen.q=q;pen.o=o};
 const wipe=()=>{clearTimeout(inkT);if(pen&&pen.svg)pen.svg.remove();pen=null};
 const tell=t=>{const e=$('.side .say div');if(e)e.innerHTML=t};
 const dOf=S=>S.map(p=>'M'+p.map(a=>a.map(v=>+v.toFixed(1)).join(' ')).join('L')).join('');
-$('#m').addEventListener('pointerdown',e=>{noClick=false;if(!play||done||!e.isPrimary||e.button)return;const q=e.target.closest('.q');if(!q||e.target.closest('.ox,.why'))return wipe();
+$('#m').addEventListener('pointerdown',e=>{noClick=false;if(!play||done||!e.isPrimary||e.button)return;let q=e.target.closest('.q');if(!q&&e.target.closest('.sheet'))q=near([e.clientX,e.clientY]);if(!q||e.target.closest('.why'))return wipe();
  if(e.pointerType==='touch'&&getComputedStyle(q.parentNode).touchAction==='pan-y')return;
- clearTimeout(inkT);if(pen&&pen.q!==q)wipe();const r=q.getBoundingClientRect();if(!pen)pen={q,S:[]};pen.id=e.pointerId;pen.o=[r.left+q.clientLeft,r.top+q.clientTop];pen.cur=[[e.clientX-pen.o[0],e.clientY-pen.o[1]]]});
+ clearTimeout(inkT);if(pen&&pen.q!==q){const b=box(pen.S.flat()),x=e.clientX-pen.o[0],y=e.clientY-pen.o[1];if(pen.S.length&&x>b.l-60&&x<b.l+b.w+60&&y>b.t-60&&y<b.t+b.h+60)q=pen.q;else wipe()}const r=q.getBoundingClientRect();if(!pen)pen={q,S:[]};pen.id=e.pointerId;pen.min=e.target.closest('.ox')?24:8;pen.o=[r.left+q.clientLeft,r.top+q.clientTop];pen.cur=[[e.clientX-pen.o[0],e.clientY-pen.o[1]]]});
 addEventListener('pointermove',e=>{if(!pen||!pen.cur||e.pointerId!==pen.id)return;for(const v of e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e])pen.cur.push([v.clientX-pen.o[0],v.clientY-pen.o[1]]);
- const b=box(pen.cur);if(!pen.on&&Math.max(b.w,b.h)<8)return;pen.on=noClick=true;if(!pen.svg){pen.svg=document.createElementNS('http://www.w3.org/2000/svg','svg');pen.svg.setAttribute('class','ink');pen.svg.innerHTML='<path/>';pen.q.append(pen.svg)}pen.svg.firstChild.setAttribute('d',dOf([...pen.S,pen.cur]))});
-addEventListener('pointerup',e=>{if(!pen||!pen.cur||e.pointerId!==pen.id)return;const c=pen.cur,b=box(c);pen.cur=null;pen.on=false;
- if(Math.max(b.w,b.h)<18){if(!pen.S.length)wipe();else inkT=setTimeout(wipe,1500);return}
+ const b=box(pen.cur);if(!pen.on&&Math.max(b.w,b.h)<pen.min)return;pen.on=noClick=true;if(!pen.svg){pen.svg=document.createElementNS('http://www.w3.org/2000/svg','svg');pen.svg.setAttribute('class','ink');pen.svg.innerHTML='<path/>';pen.q.append(pen.svg)}pen.svg.firstChild.setAttribute('d',dOf([...pen.S,pen.cur]))});
+addEventListener('pointerup',e=>{if(!pen||!pen.cur||e.pointerId!==pen.id)return;const c=pen.cur,b=box(c),on=pen.on;pen.cur=null;pen.on=false;
+ if(!on||Math.max(b.w,b.h)<18){if(!pen.S.length)wipe();else inkT=setTimeout(wipe,1500);return}
+ if(!pen.S.length&&kazari(c))return;
  pen.S.push(c);const v=read(pen.S);
  if(v==='1'){inkT=setTimeout(()=>{wipe();tell('チェックは、カタカナの「レ」みたいに <b class="ck">✓</b>と かいてね。')},2000);return}
  if(!v){const P=pen;pen=null;setTimeout(()=>P.svg.remove(),400);return tell('うまく 読めなかったよ。○か <b class="ck">✓</b>を、もう 1回 大きく かいてね。')}
- put(v)});
+ nerai();put(v)});
 addEventListener('pointercancel',wipe);
+/* はなまる・二重丸：丸を かいて 2秒までに、丸の まわりへ かいた 小さい 線や、中の 丸は「かざり」。○の まま、絵に 足す（花びらが ✓に 読まれて ○が 消えないように） */
+let hana=null;
+const inkOf=S=>{const b=box(S.flat());return{d:dOf(S.map(p=>p.map(a=>[a[0]-b.l,a[1]-b.t]))),w:b.w,h:b.h}};
+const kazari=c=>{const H=hana,m=H&&M[H.i];if(!m||m.v!=='o'||!m.ink||m.ink!==H.ink||performance.now()-H.t>2000)return false;
+ const P=c.map(a=>[a[0]+pen.o[0],a[1]+pen.o[1]]),b=box(P),z=Math.max(b.w,b.h),d=dis([b.l+b.w/2,b.t+b.h/2],H.c);
+ if(!(d>H.r*.35&&d<H.r*2&&z<H.r*(read([c])==='x'?1.2:1.4))&&!(read([c])==='o'&&d<H.r*.6&&z<H.r*3))return false;
+ wipe();H.S.push(P);H.t=performance.now();m.ink=H.ink=inkOf(H.S);const y=scrollY;draw(true);scrollTo(0,y);return true};
 $('#m').addEventListener('click',e=>{if(noClick&&e.detail){noClick=false;e.stopPropagation();e.preventDefault()}},true);
-function put(v){const i=+pen.q.dataset.i,m=M[i],S=pen.S,b=box(S.flat()),o=pen.q.getBoundingClientRect();m.ink=S.length>1?null:{d:dOf(S.map(p=>p.map(a=>[a[0]-b.l,a[1]-b.t]))),w:b.w,h:b.h};wipe();last=i;if(m.v!==v){m.v=v;m.at=null;m.w=null}
+function put(v){const i=+pen.q.dataset.i,m=M[i],S=pen.S,b=box(S.flat()),o=pen.q.getBoundingClientRect();m.ink=S.length>1?null:inkOf(S);hana=v==='o'&&m.ink?{i,ink:m.ink,S:S.map(p=>p.map(a=>[a[0]+pen.o[0],a[1]+pen.o[1]])),c:[pen.o[0]+b.l+b.w/2,pen.o[1]+b.t+b.h/2],r:Math.max(b.w,b.h)/2,t:performance.now()}:null;wipe();last=i;if(m.v!==v){m.v=v;m.at=null;m.w=null}
  const y=scrollY;draw(true);scrollTo(0,y);const q=document.querySelector(`.q[data-i="${i}"]`),k=q.querySelector('.mark'),z=Math.max(b.w,b.h),g=z/46;
  // かいた 場所から 番号の ところへ 動く
- if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const t=`translate(${b.l+b.w/2-25}px,${b.t+b.h/2-31}px) scale(${g})`;k.animate([{transform:t},{transform:t,offset:.35},{transform:'none'}],{duration:750,easing:'ease-in-out'})}}
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const t=`translate(${b.l+b.w/2-25}px,${b.t+b.h/2-23-parseFloat(getComputedStyle(k).top)}px) scale(${g})`;k.animate([{transform:t},{transform:t,offset:.35},{transform:'none'}],{duration:750,easing:'ease-in-out'})}}
 $('#ttl').innerHTML=['<ruby>採<rt>さい</rt></ruby>','<ruby>点<rt>てん</rt></ruby>','ゲ','ー','ム'].map((c,i)=>`<span style="--i:${i}">${c}</span>`).join('');
 
 /* ===== きろく =====
@@ -11256,37 +11293,43 @@ const pack=c=>{const b='MH1.'+[...c.name].map(x=>B(x.charCodeAt(0)-0x3041).padSt
 const unpack=t=>{const i=t.lastIndexOf('.');if(!/^MH1\./.test(t)||sum(t.slice(0,i))!==t.slice(i+1))return null;const a=t.slice(4,i).split('.'),c={name:(a.shift().match(/../g)||[]).map(x=>String.fromCharCode(U(x)+0x3041)).join(''),g:{}};
  for(const p of a){if(!p)continue;const [k,...v]=p.split('-');c.g[k]=v.map(U)}if(c.name&&!/^[ぁ-ゖー]{1,10}$/.test(c.name))return null;return c};
 const store=()=>{try{localStorage.setItem(RK,pack(card))}catch(e){}};
-try{card=unpack(localStorage.getItem(RK)||'')||card}catch(e){}
+/* ほかの タブで ふえた きろくを 消さないように、書く 前と 見せる 前に 読みなおす */
+const fresh=()=>{try{card=unpack(localStorage.getItem(RK)||'')||card}catch(e){}};fresh();
+addEventListener('storage',e=>{if(e.key===RK)fresh()});
 const sg=c=>[0,0,0,0,0,0].map((z,i)=>(c.g.SG||[])[i]||z);
-function addRec(){const n=Q.filter((_,i)=>judge(i)[0]==='ok').length,a=sg(card);a[0]++;a[1]+=n;a[2]+=5;if(lv===2)a[4]++;if(n===5)a[lv===2?5:3]++;card.g.SG=a.concat((card.g.SG||[]).slice(6));store()}
+function addRec(){fresh();const n=Q.filter((_,i)=>judge(i)[0]==='ok').length,a=sg(card);a[0]++;a[1]+=n;a[2]+=5;if(lv===2)a[4]++;if(n===5)a[lv===2?5:3]++;card.g.SG=a.concat((card.g.SG||[]).slice(6));store()}
 const D=$('#qrd');
 function qrURL(text,withCard){const q=qrcode(0,'M');q.addData(text,'Alphanumeric');q.make();const n=q.getModuleCount(),s=Math.ceil(800/(n+8)),w=(n+8)*s,c=document.createElement('canvas'),h=withCard?120:0;c.width=w;c.height=w+h;
  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,w+h);x.fillStyle='#2b2118';if(h){x.textAlign='center';x.font='700 40px "BIZ UDPGothic",sans-serif';x.fillText('採点ゲームの きろく',w/2,60);const L=x.measureText('採点ゲームの きろく').width,K=x.measureText('採点').width;x.font='400 18px "BIZ UDPGothic",sans-serif';x.fillText('さいてん',w/2-L/2+K/2,20);x.font='700 40px "BIZ UDPGothic",sans-serif';x.font='600 36px "Klee One",sans-serif';x.fillText(card.name+'　'+today(),w/2,108)}
  x.fillStyle='#000';for(let i=0;i<n;i++)for(let k=0;k<n;k++)if(q.isDark(i,k))x.fillRect((k+4)*s,h+(i+4)*s,s,s);return c.toDataURL('image/png')}
 const today=()=>{const d=new Date();return d.getMonth()+1+'月'+d.getDate()+'日'};
-let stream=null,camT=null;const camOff=()=>{clearTimeout(camT);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null};
+/* camN＝カメラを たのんだ 番号。許可を まつ あいだに 画面を かえたら、あとから つかないように する */
+let stream=null,camT=null,camN=0;const camOff=()=>{camN++;clearTimeout(camT);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null};
 // Canvaの わくは 画面より たて長。見えている はんいに 合わせる（teikyu.js と 同じ 考え）
 function fitD(){const p=document.createElement('i');p.style.cssText='position:fixed;inset:0;visibility:hidden;pointer-events:none';let last='';
  const set=(x,y,w,h)=>{const k=[x,y,w,h].map(Math.round).join();if(k===last)return;last=k;const s=D.style;s.inset='auto';s.left=x+'px';s.top=y+'px';s.width=w+'px';s.height=h+'px';s.setProperty('--W',w+'px');s.setProperty('--H',h+'px');D.classList.toggle('tate',h>w)};
  const look=()=>{if(!D.open){clearInterval(t);p.remove();return}if(p.parentNode!==D)D.append(p);const o=new IntersectionObserver(e=>{o.disconnect();const r=e[e.length-1].intersectionRect;if(r.width>100&&r.height>100)set(r.left,r.top,r.width,r.height)});o.observe(p)};
  set(0,0,innerWidth,Math.min(innerHeight,screen.availHeight||innerHeight));const t=setInterval(look,250);look()}
-function openRec(){paintRec();if(!D.open){D.showModal();fitD()}}
-function paintRec(msg=''){camOff();const a=sg(card),has=a[0]>0;
- if(!card.name)D.innerHTML=`<div class="tx" style="grid-column:1/-1"><h2>${SAI}ゲームの きろく</h2><form><p class="k" style="margin:16px 0">ニックネームを つけてね。<br>ひらがなで、10文字まで。</p><input type="text" lang="ja" autocomplete="off" aria-label="ニックネーム"> <button class="btn main">つける</button></form><p class="er" role="alert">${msg}</p><div class="row2"><button class="btn" data-r="read">QRを よみこむ</button><button class="btn" data-r="close">とじる</button></div></div>`;
- else D.innerHTML=`<div class="tx"><h2>${SAI}ゲーム</h2><div class="nm" style="--n:${Math.max(4,card.name.length)}">${card.name}</div><p>${today()}の きろく</p><p>${has?`${a[0]}回　正しく ${SAI} <b>${a[1]}問</b>／${a[2]}問`:'まだ 0回'}</p>${a[3]+a[5]?`<p>${SAI}名人 <b>${a[3]+a[5]}回</b></p>`:''}<p class="er" role="status">${msg}</p><div class="row2"><button class="btn main" data-r="save">${GZ}で ほぞん</button><button class="btn" data-r="read">QRを よみこむ</button><button class="btn" data-r="close">とじる</button></div></div><img class="big" alt="${card.name}の きろくの QRコード" src="${qrURL(pack(card))}">`;
- const f=D.querySelector('form');if(f)f.onsubmit=e=>{e.preventDefault();const v=f.querySelector('input').value.normalize('NFKC').replace(/[\s　]/g,'').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
-  if(!/^[ぁ-ゖー]{1,10}$/.test(v)){D.querySelector('.er').textContent=!v?'ニックネームを 書いてね。':v.length>10?'10文字までに してね。':'ひらがなだけで 書いてね。';return}card.name=v;store();paintRec()}}
+function openRec(){fresh();paintRec();if(!D.open){D.showModal();fitD()}}
+/* edit＝ニックネームの つけなおし（きろくは そのまま） */
+function paintRec(msg='',edit=false){camOff();/* ほぞんする 絵の 字を 先に 読みこむ（まだだと 月・日だけ べつの 字に なる） */try{document.fonts.load('600 36px "Klee One"',card.name+'　'+today())}catch(e){}const a=sg(card),has=a[0]>0;
+ if(!card.name||edit)D.innerHTML=`<div class="tx" style="grid-column:1/-1"><h2>${SAI}ゲームの きろく</h2><form><p class="k" style="margin:16px 0">${edit?'新しい ニックネームを 書いてね。<br>きろくは そのまま のこるよ。<br>':'ニックネームを つけてね。<br>'}ひらがなで、10文字まで。</p><input type="text" lang="ja" autocomplete="off" aria-label="ニックネーム"> <button class="btn main">${edit?'かえる':'つける'}</button></form><p class="er" role="alert">${msg}</p><div class="row2">${edit?'<button class="btn" data-r="back">もどる</button>':'<button class="btn" data-r="read">QRを よみこむ</button><button class="btn" data-r="close">とじる</button>'}</div></div>`;
+ else D.innerHTML=`<div class="tx"><h2>${SAI}ゲーム</h2><div class="nm" style="--n:${Math.max(4,card.name.length)}">${card.name}</div><p>${today()}の きろく</p><p>${has?`${a[0]}回　正しく ${SAI} <b>${a[1]}問</b>／${a[2]}問`:'まだ 0回'}</p>${a[3]+a[5]?`<p>${SAI}名人 <b>${a[3]+a[5]}回</b></p>`:''}<p class="er" role="status">${msg}</p>${nokoranai()}<div class="row2"><button class="btn main" data-r="save">${GZ}で ほぞん</button><button class="btn" data-r="read">QRを よみこむ</button><button class="btn" data-r="name">名前を かえる</button><button class="btn" data-r="close">とじる</button></div></div><img class="big" alt="${card.name}の きろくの QRコード" src="${qrURL(pack(card))}">`;
+ const f=D.querySelector('form');if(f&&edit){const t=f.querySelector('input');t.value=card.name;t.focus();t.select()}if(f)f.onsubmit=e=>{e.preventDefault();const v=f.querySelector('input').value.normalize('NFKC').replace(/[\s　]/g,'').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+  if(!/^[ぁ-ゖー]{1,10}$/.test(v)){D.querySelector('.er').textContent=!v?'ニックネームを 書いてね。':v.length>10?'10文字までに してね。':'ひらがなだけで 書いてね。';return}fresh();card.name=v;store();paintRec(edit?'名前を かえたよ。QRも 新しく なったから、もう 1回 のこしてね。':'')}}
 function paintRead(){camOff();D.innerHTML=`<div class="tx" style="grid-column:1/-1"><h2>QRを よみこむ</h2><p class="k" style="margin:16px 0">のこしておいた QRから、つづきを はじめるよ。</p><div class="row2"><button class="btn main" data-r="file">${GZ}を えらぶ</button><button class="btn" data-r="cam">カメラで よむ</button><button class="btn" data-r="back">もどる</button></div><input type="file" accept="image/*" hidden><video playsinline muted hidden></video><p class="er" role="alert"></p></div>`;
  D.querySelector('input').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const i=await createImageBitmap(f),k=Math.min(1,1200/Math.max(i.width,i.height));if(!scan(i,i.width*k,i.height*k))er('QRを 読めなかったよ。べつの 画像を えらんでね。')}catch(x){er('この 画像は ひらけなかったよ。')}}}
 const er=t=>{const p=D.querySelector('.er');if(p)p.innerHTML=t.replace(/画像/g,GZ)};
 function scan(src,w,h){w=Math.round(w);h=Math.round(h);const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(src,0,0,w,h);const r=jsQR(x.getImageData(0,0,w,h).data,w,h);if(!r)return false;const n=unpack(r.data);if(!n){er('これは ちがう ゲームの QRだよ。');return true}camOff();ask(n);return true}
-function ask(n){const a=sg(n);D.innerHTML=`<div class="tx" style="grid-column:1/-1"><h2>${n.name||'ななし'}の きろく</h2><p style="margin:16px 0">${a[0]}回　正しく ${SAI} <b>${a[1]}問</b></p><p class="k">いまの きろくと 入れかえて、つづけるよ。</p><div class="row2"><button class="btn main" data-r="use">この きろくで つづける</button><button class="btn" data-r="back">やめる</button></div></div>`;ask.n=n}
-async function cam(){const v=D.querySelector('video');try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});v.srcObject=stream;v.hidden=false;await v.play();const go=()=>{if(!stream)return;if(v.videoWidth)scan(v,v.videoWidth,v.videoHeight);if(stream)camT=setTimeout(go,200)};go()}catch(e){er('カメラが つかえないよ。「画像を えらぶ」を ためしてね。')}}
+/* いまの きろくが あるときは ならべて 見せる。QRの ほうが 少ない（前の QR）ときは「やめる」を 目立たせる */
+function ask(n){const a=sg(n),c=sg(card),less=a[0]<c[0],ln=(t,k,v)=>`<p style="margin:8px 0">${t}<b>${k.name||'ななし'}</b>　${v[0]}回　正しく ${SAI} <b>${v[1]}問</b></p>`,use=`<button class="btn${less?'':' main'}" data-r="use">${less?'QRの きろくに する':'この きろくで つづける'}</button>`,no=`<button class="btn${less?' main':''}" data-r="back">${less?'いまの ままに する':'やめる'}</button>`;
+ D.innerHTML=`<div class="tx" style="grid-column:1/-1"><h2>${n.name||'ななし'}の きろく</h2><div style="margin:16px 0">${ln('QR：',n,a)}${c[0]?ln('いま：',card,c):''}</div><p class="k">${less?'いまの きろくの ほうが 多いよ。前に のこした QRかも しれないね。':c[0]?'QRの きろくに 入れかえて、つづけるよ。いまの きろくは きえるよ。':'この きろくで、つづけるよ。'}</p><div class="row2">${less?no+use:use+no}</div></div>`;ask.n=n}
+async function cam(){camOff();const no=camN,v=D.querySelector('video');try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});if(no!==camN||!D.open){st.getTracks().forEach(t=>t.stop());return}stream=st;v.srcObject=stream;v.hidden=false;await v.play();const go=()=>{if(!stream||no!==camN)return;if(!D.open)return camOff();if(v.videoWidth)scan(v,v.videoWidth,v.videoHeight);if(stream&&no===camN)camT=setTimeout(go,200)};go()}catch(e){if(no===camN)er('カメラが つかえないよ。「画像を えらぶ」を ためしてね。')}}
 D.addEventListener('close',()=>{camOff();if(!play)title()});
 D.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const k=b.dataset.r;
- if(k==='close')D.close();if(k==='read')paintRead();if(k==='back')paintRec();if(k==='cam')cam();if(k==='file')D.querySelector('input[type=file]').click();
+ if(k==='close'){camOff();D.close()}if(k==='read')paintRead();if(k==='back')paintRec();if(k==='name')paintRec('',true);if(k==='cam')cam();if(k==='file')D.querySelector('input[type=file]').click();
  if(k==='use'){card=ask.n;store();paintRec('つづきから はじめられるよ。')}
- if(k==='save'){const l=document.createElement('a');l.href=qrURL(pack(card),true);l.download='saiten-qr.png';l.click();er('ほぞんできないときは、QRを 長おし（右クリック）してね。')}});
+ if(k==='save'){const l=document.createElement('a');l.href=qrURL(pack(card),true);l.download='採点ゲーム_'+today()+'.png';l.click();er('ほぞんできないときは、QRを 長おし（右クリック）してね。')}});
 $('#rec').onclick=openRec;
 /* 大きい画面（教室の テレビなど）では、1366×768 と 同じ ならびの まま 全体を 大きく 見せる */
 function fitBig(){const z=Math.min(innerWidth/1366,innerHeight/768);document.querySelectorAll('body > header, body > main').forEach(e=>e.style.zoom=z>=1.2?z.toFixed(3):'')}
@@ -11294,5 +11337,8 @@ fitBig();addEventListener('resize',fitBig);
 /* とちゅうの 丸つけを、この タブの 中だけに とっておく（読みこみなおしても つづきから） */
 function keep(){try{if(play&&!done)sessionStorage.setItem('saiten-now',JSON.stringify({lv,who,last,M,q:Q.map(q=>[q.id,q.opt,q.fw||null])}));else sessionStorage.removeItem('saiten-now')}catch(e){}}
 let back=null;try{back=JSON.parse(sessionStorage.getItem('saiten-now')||'null')}catch(e){}
-if(back&&back.q&&back.q.length===5&&back.q.every(a=>ALL.some(q=>q.id===a[0]))){lv=back.lv;who=back.who;last=back.last;M=back.M;Q=back.q.map(([id,opt,fw])=>{const q=ALL.find(x=>x.id===id);q.opt=opt;if(fw)q.fw=fw;else delete q.fw;return q});done=false;play=true;draw(true)}else title();
+/* とっておいた 丸つけが こわれて いたら、すてて はじめの 画面に する（白い 画面の ままに しない） */
+const tuzuki=b=>{if(!b||!Array.isArray(b.q)||b.q.length!==5||!Array.isArray(b.M)||b.M.length!==5||(b.lv!==1&&b.lv!==2)||!b.q.every(a=>Array.isArray(a)&&Array.isArray(a[1])&&ALL.some(q=>q.id===a[0]))||!b.M.every(m=>m&&typeof m==='object')||!(b.last===null||(b.last>=0&&b.last<5)))return false;
+ lv=b.lv;who=ANI.includes(b.who)?b.who:ANI[0];last=b.last;M=b.M;Q=b.q.map(([id,opt,fw])=>{const q=ALL.find(x=>x.id===id);q.opt=opt;if(fw)q.fw=fw;else delete q.fw;return q});done=false;play=true;draw(true);return true};
+try{if(!tuzuki(back))title()}catch(e){title()}
 </script></body></html>
