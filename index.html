@@ -297,6 +297,37 @@ body.closed .sound-status,body.closed .audio-credits{color:#cfd6ea}
   .apps .app p{margin:0;font-size:14px;line-height:1.5}
   .apps .app .new{top:-10px}
 }</style>
+<style id="card-full">/* エリアの カード：説明を さいごまで 出す。名前を 先に して そろえる。スマホの 案内板は 短く（2027-01-01） */
+@media (min-width:1101px){
+  .apps .app .chips{margin-bottom:0}
+  .apps .app p{display:block;-webkit-line-clamp:none;overflow:visible;line-height:1.6}
+  .apps .app .info2{flex:1}
+  .apps .app h3{order:-1;line-height:1.5}
+  .apps .app .play{margin-top:auto}
+}
+@media (min-width:1300px){
+  main:has(>.apps.many){max-width:1288px}
+  .apps.five h3{font-size:20px;white-space:nowrap;letter-spacing:-.03em}
+  .apps.five .chips{flex-wrap:nowrap;gap:4px}
+  .apps.five .chips span{padding-left:8px;padding-right:8px;white-space:nowrap}
+}
+@media (min-width:1300px) and (max-height:740px){
+  .apps .app .info2{padding-top:8px;padding-bottom:8px;gap:4px}
+  .apps .app p{line-height:1.5}
+  .apps:not(.many) .app img{aspect-ratio:2/1}
+}
+@media (max-width:820px){
+  main:has(>.board){padding-top:0}
+  main:has(>.board) .crumb{margin:0 0 8px}
+  main:has(>.board) .crumb .here,main:has(>.board) .crumb .sep:has(+.here){display:none}
+  .board{gap:12px}
+  .info h2{margin-bottom:4px}
+  .info p{line-height:1.6;margin-bottom:12px}
+  .info .chips{margin-bottom:8px}
+  .info .acts{gap:10px}
+  .info .play-btn{padding:12px 24px}
+  .info a.canva{padding:9px 24px}
+}</style>
 </head>
 <body>
 <div class="flags" aria-hidden="true"><svg id="flags" preserveAspectRatio="none"></svg></div>
@@ -454,7 +485,7 @@ function vApp(a) {
         <p class="k">${esc(a.desc)}</p>
         <div class="acts">
           <a class="play-btn lift" href="${esc(a.href)}">あそぶ <span>▶</span></a>
-          ${a.canva ? `<a class="canva lift" href="${esc(a.canva)}" target="_blank" rel="noopener">Canva版で ひらく <span>▶</span></a>` : `<span class="canva">Canva版（じゅんびちゅう）</span>`}
+          ${a.canva === a.href ? "" : a.canva ? `<a class="canva lift" href="${esc(a.canva)}" target="_blank" rel="noopener">Canva版で ひらく <span>▶</span></a>` : `<span class="canva">Canva版（じゅんびちゅう）</span>`}
         </div>
       </section>
     </div></main>`;
