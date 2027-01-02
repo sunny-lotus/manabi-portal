@@ -328,6 +328,20 @@ body.closed .sound-status,body.closed .audio-credits{color:#cfd6ea}
   .info .play-btn{padding:12px 24px}
   .info a.canva{padding:9px 24px}
 }</style>
+<style id="next-open">/* 閉園の 画面：つぎに いつ ひらくか・1週間の ならび（2027-01-02） */
+.next-open{margin-top:16px;padding-top:16px;border-top:2px dashed #d9cdbb}
+.next-open .no-at{font-size:20px;font-weight:700;line-height:1.5}
+.next-open .no-at span,.next-open .no-left{display:inline-block;white-space:nowrap}
+.next-open .no-left{margin-top:8px;font-size:20px;font-weight:700;background:#ffe9a8;border-radius:999px;padding:4px 24px}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.wk li{position:relative;border-radius:14px;background:#eaf5ec;color:#1d5a33;padding:8px 0;font-weight:700;font-size:20px;line-height:1.3}
+.wk li small{display:block;font-size:13px;font-weight:700;white-space:nowrap}
+.wk .w-s{display:none;width:11px;height:11px;border:3px solid #2f9a58;border-radius:50%;vertical-align:-1px}
+.wk li.off{background:#f1ece4;color:#6a5d4e}
+.wk li.nx{background:#ffe9a8;color:#5a3a00;box-shadow:0 0 0 2px var(--ink)}
+@media (min-width:821px){body.closed .closed-sign{max-width:720px;margin-top:24px}}
+@media (max-width:820px){.next-open .no-at,.next-open .no-left{font-size:16px}.wk{gap:4px}.wk .w-l{position:absolute;opacity:0;width:1px;overflow:hidden}.wk .w-s{display:inline-block}.wk li small{font-size:12px;letter-spacing:-.04em}.wk li{font-size:16px;border-radius:10px}}
+</style>
 </head>
 <body>
 <div class="flags" aria-hidden="true"><svg id="flags" preserveAspectRatio="none"></svg></div>
@@ -609,6 +623,18 @@ function paintSky() {
   document.body.classList.toggle("closed", isLocked());
   document.body.classList.toggle("evening", !isLocked() && isEvening());
 }
+// つぎに ひらく 日と 時間（閉園の 画面だけ）
+function nextOpen(now = new Date()) {
+  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (now.getHours() < OPEN_HOUR ? 0 : 1), OPEN_HOUR);
+  const min = Math.max(1, Math.ceil((d - now) / 60000)), h = Math.floor(min / 60), m = min % 60;
+  return { d, left: "ひらくまで あと " + (h ? h + "時間" : "") + (h && m ? " " : "") + (m ? m + "分" : "") };
+}
+function weekHtml(now = new Date()) {
+  const n = nextOpen(now), W = "日月火水木金土", today = n.d.getDate() === now.getDate();
+  const li = [1, 2, 3, 4, 5, 6, 0].map((w) =>
+    `<li class="${w === 1 ? "off" : ""}${w === n.d.getDay() ? " nx" : ""}">${W[w]}<small>${w === 1 ? "定休日" : w === n.d.getDay() ? (today ? "きょう" : "あした") : `<span class="w-l">あそべる</span><i class="w-s" aria-hidden="true"></i>`}</small></li>`).join("");
+  return `<div class="next-open"><div class="no-at"><span>つぎに ひらくのは</span> <span>${today ? "きょう" : "あした"}（${W[n.d.getDay()]}）の あさ 6時</span></div><span class="no-left" id="noLeft">${n.left}</span><ul class="wk" aria-label="1週間の よてい">${li}</ul></div>`;
+}
 function vClosed() {
   const now = new Date(), early = now.getHours() < OPEN_HOUR; // 夜中の 0時から あさ6時までは「まだ」
   const title = [..."まなびひろば"].map((ch, i) =>
@@ -620,8 +646,9 @@ function vClosed() {
     </header>
     <section class="closed-sign ${ap(1.05)}" role="status">
       <h2 class="k">${early ? "まなびひろばは まだ おやすみ中" : "きょうの まなびひろばは おしまい"}</h2>
-      <p class="k">${early ? "あさ 6時に ひらくよ。まっててね。" : now.getDay() === 0 ? "あしたは 月曜日。ゲームは 定休日だよ。" : "また あしたの あさ あおうね。"}</p>
+      <p class="k">${early ? (now.getDay() === 1 ? "きょうは 月曜日。ゲームは 定休日だよ。" : "あさ 6時に ひらくよ。まっててね。") : now.getDay() === 0 ? "あしたは 月曜日。ゲームは 定休日だよ。" : "また あしたの あさ あおうね。"}</p>
       <span class="hours"><span>あいている 時間：</span><span>あさ 6時 〜 夕方 5時</span></span>
+      ${weekHtml(now)}
     </section>`;
 }
 // 右はしの風船「ば」を 3びょういないに 5回 おすと、管理者モード
@@ -646,7 +673,7 @@ function paintAdminBadge() {
 }
 // ひらいたままでも、5時に なったら 閉園の 画面に かわる（あさ6時に 開園の 画面に もどる）
 let lockedNow = null;
-setInterval(() => { if (isLocked() !== lockedNow) render(); else { paintAdminBadge(); paintSky(); } }, 20000);
+setInterval(() => { if (isLocked() !== lockedNow) render(); else { paintAdminBadge(); paintSky(); const e = $("noLeft"); if (e) e.textContent = nextOpen().left; } }, 20000);
 
 /* ---------- 表示 ---------- */
 let first = true;
