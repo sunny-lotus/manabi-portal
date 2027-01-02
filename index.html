@@ -342,6 +342,13 @@ body.closed .sound-status,body.closed .audio-credits{color:#cfd6ea}
 @media (min-width:821px){body.closed .closed-sign{max-width:720px;margin-top:24px}}
 @media (max-width:820px){.next-open .no-at,.next-open .no-left{font-size:16px}.wk{gap:4px}.wk .w-l{position:absolute;opacity:0;width:1px;overflow:hidden}.wk .w-s{display:inline-block}.wk li small{font-size:12px;letter-spacing:-.04em}.wk li{font-size:16px;border-radius:10px}}
 </style>
+<style id="go-on">/* つづき：前に あそんだ ゲームへ すぐ 行ける ボタン（2027-01-02） */
+.notice{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 16px}
+.notice .go-on{background:#ffe9a8;font-weight:700}
+.notice .go-on b{color:#8a3b12}
+.notice .go-on i{font-style:normal;font-size:12px;margin-left:8px;vertical-align:1px}
+@media (max-width:820px){.notice{gap:6px 8px;padding:0 8px}}
+</style>
 </head>
 <body>
 <div class="flags" aria-hidden="true"><svg id="flags" preserveAspectRatio="none"></svg></div>
@@ -369,8 +376,9 @@ function markSeen(a) { if (!isFresh(a) || seenNew[a.id]) return; seenNew[a.id] =
 const NEW_BADGE = '<span class="new">NEW</span>';
 function noticeHTML() {
   const a = APPS.filter(isFresh).sort((x, y) => (y.added > x.added ? 1 : -1))[0];
-  if (!a) return "";
-  return `<p class="notice"><a class="lift" href="#app/${a.id}"><b>おしらせ</b>${zoneOf(a.zone).name}に ${esc(a.name)} が できたよ</a></p>`;
+  const on = goOnHTML();
+  if (!a) return on ? `<p class="notice">${on}</p>` : "";
+  return `<p class="notice">${on}<a class="lift" href="#app/${a.id}"><b>おしらせ</b>${zoneOf(a.zone).name}に ${esc(a.name)} が できたよ</a></p>`;
 }
 const ZONES = [
   { key: "sansu", name: "さんすう", sub: "SANSU", color: "var(--c4)", soft: "#dceefb", text: "数や 図形の なぞを とこう" },
@@ -427,6 +435,22 @@ function drawFlags() {
   }
   $("flags").setAttribute("viewBox", `0 0 ${w} 48`);
   $("flags").innerHTML = s;
+}
+
+// つづき：さいごに「あそぶ」を おした ゲームを この 端末に おぼえて、入口に 出す（2027-01-02）
+const LAST_KEY = "manabi-last";
+document.addEventListener("click", (e) => {
+  const b = e.target.closest?.("a.play-btn"), h = b && b.getAttribute("href");
+  const a = h && APPS.find((x) => x.href === h);
+  if (a) try { localStorage.setItem(LAST_KEY, a.id); } catch (_) {}
+}, true);
+function goOnHTML() {
+  let id = ""; try { id = localStorage.getItem(LAST_KEY) || ""; } catch (_) {}
+  const a = APPS.find((x) => x.id === id);
+  if (!a) return "";
+  const mon = typeof isMonday === "function" && isMonday();
+  if (mon && !MONDAY_QR.includes(a.id) && !MONDAY_OPEN.includes(a.id)) return "";
+  return `<a class="lift play-btn go-on" href="${esc(a.href)}"><b>${mon && MONDAY_QR.includes(a.id) ? "QRを 見る" : "つづき"}</b>${esc(a.name)}<i aria-hidden="true">▶</i></a>`;
 }
 
 /* ---------- ひろば（トップ） ---------- */
